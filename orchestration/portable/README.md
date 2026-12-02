@@ -11,13 +11,13 @@ the same spec into an Opentrons protocol or a neutral worklist. Precision is
 validated independently on the selected execution platform.
 
 ```
-                    ┌─────────────────────────┐
-   examples/*.py ─▶ │   ProtocolSpec (spec.py) │ ─┐  the portable asset
-                    │ synthetic motion · handoffs│  │  (also JSON: --target spec)
-                    └─────────────────────────┘  │
-                                                  ├─▶ opentrons_backend  -> Flex .py
-                                                  ├─▶ worklist_backend   -> neutral CSV
-                                                  └─▶ liquid_handler_backend   -> liquid handler worklist
+                    +----------------------------+
+   examples/*.py -> |   ProtocolSpec (spec.py)   | -+  the portable asset
+                    | synthetic motion, handoffs |  |  (also JSON: --target spec)
+                    +----------------------------+  |
+                                                    +-> opentrons_backend       -> Flex .py
+                                                    +-> worklist_backend        -> neutral CSV
+                                                    +-> liquid_handler_backend  -> liquid handler worklist
 ```
 
 ## Try it

@@ -74,7 +74,7 @@ TIP-seq uses three tip racks plus one mid-run refill for a single column.
 
 ## Hardware and consumables
 
-- Opentrons Flex with an 8-channel 1000 µL pipette
+- Opentrons Flex with an 8-channel 1000 uL pipette
 - Opentrons Magnetic Block GEN1
 - 12-well reservoirs
 - 96-well PCR plates
@@ -124,7 +124,7 @@ is [docs/PRD.md](docs/PRD.md).
 
 ## Alternate-deck WGS variants
 
-The alternate-deck WGS files use the Flex 8-channel 1000 µL pipette on the left
+The alternate-deck WGS files use the Flex 8-channel 1000 uL pipette on the left
 mount and lower source aspiration in B3 and D2:
 
 | File | Use |
