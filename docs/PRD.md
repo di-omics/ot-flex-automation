@@ -45,7 +45,7 @@ liquid handlers.
 
 ## 5. Architecture
 
-The repository separates three layers:
+The repository separates 3 layers:
 
 1. `protocols/` contains runnable water-motion profiles plus private-profile
    seams for controlled biological parameters.
@@ -62,7 +62,7 @@ Platform backends translate those actions into robot-specific instructions.
 
 - Calibrate the installed pipettes.
 - Complete labware position checks.
-- Run a one-column water transfer.
+- Run a 1-column water transfer.
 - Confirm tips, source wells, destination wells, and waste routing.
 
 ### Phase 2 - Autonomous execution
@@ -93,13 +93,13 @@ Platform backends translate those actions into robot-specific instructions.
 
 ## 7. Success metrics
 
-- At least two consecutive representative runs without liquid-handling failure.
+- At least 2 consecutive representative runs without liquid-handling failure.
 - Preflight checks reject missing calibration, tips, labware, or source data with
   an actionable explanation.
 - Portable examples render successfully for every supported backend.
 - Wet-lab precision and library-quality thresholds are documented in the
   controlled operator profile before production use.
-- Closed-loop QC completes at least one supervised decision cycle end to end.
+- Closed-loop QC completes at least 1 supervised decision cycle end to end.
 
 ## 8. Risks
 

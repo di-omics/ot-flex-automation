@@ -32,8 +32,9 @@ orchestration/
 python -m orchestration.run_qc_loop --dry-run
 ```
 
-The example reads the bundled CSV, evaluates each well, and prints the robot
-calls it would make.
+The example reads the bundled CSV, evaluates each well, and prints its decision.
+The bundled read holds the run; a passing read would print the resume call it
+would send.
 
 ## Development tracks
 

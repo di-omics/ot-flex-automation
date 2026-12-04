@@ -14,6 +14,11 @@ not wet-lab instructions. Biological execution requires an uncommitted
 `OPERATOR_METHOD_PROFILE` containing locally validated volumes, programs,
 cleanup rules, and QC criteria.
 
+## Try it
+
+- On a Flex: import [bench/hello_water_flex.py](bench/hello_water_flex.py) into the Opentrons App (water only, the 8-channel 1000 uL pipette on the left mount; deck map in [bench/README.md](bench/README.md)).
+- Without a robot, from the repo root: `python3 -m orchestration.run_qc_loop --dry-run` prints the QC decision for each well of a bundled plate-reader CSV. The bundled read holds the run and asks for extra PCR cycles in 2 low wells; a passing read would print the resume call instead.
+
 ## Protocols
 
 | File | Workflow | Output | Status |
@@ -56,10 +61,10 @@ A3 elution water, and A12 waste.
 
 The methylation choreography provides configurable library-construction,
 methylation-processing, PCR-enrichment, cleanup, and QC boundaries. It does not
-select a specific methylation chemistry. Two plates alternate through the
+select a specific methylation chemistry. 2 plates alternate through the
 synthetic cleanup motion so the deck behavior remains testable.
 
-The public B3 map uses water in A1-A3 for the three synthetic stages. A private
+The public B3 map uses water in A1-A3 for the 3 synthetic stages. A private
 operator profile may define different stage wells and cleanup choices.
 
 ## TIP-seq
@@ -70,7 +75,7 @@ incubation, transposase binding, and washes remain manual. The robot handles
 tagmentation onward, including master-mix additions and SPRI cleanups.
 
 Pre- and post-cleanup DNA-quantification checkpoints are represented as pauses.
-TIP-seq uses three tip racks plus one mid-run refill for a single column.
+TIP-seq uses 3 tip racks plus 1 mid-run refill for a single column.
 
 ## Hardware and consumables
 
@@ -85,7 +90,7 @@ TIP-seq uses three tip racks plus one mid-run refill for a single column.
 
 ## Running a protocol
 
-The committed WGS and methylation profiles are one-column motion tests
+The committed WGS and methylation profiles are 1-column motion tests
 (`NUM_SAMPLES = 8`).
 
 - Load water only in the mapped stage and cleanup wells.
@@ -129,7 +134,7 @@ mount and lower source aspiration in B3 and D2:
 
 | File | Use |
 |---|---|
-| `protocols/whole_genome_seq_full_8ch_returntip_lower_source_demo.py` | Water-only demo that returns one reused tip column |
+| `protocols/whole_genome_seq_full_8ch_returntip_lower_source_demo.py` | Water-only demo that returns 1 reused tip column |
 | `protocols/whole_genome_seq_full_flex_v2_lower_source.py` | Fresh-tip motion profile with a private-profile seam |
 
 The return-tip file is hard-limited to water. The fresh-tip file still defaults
