@@ -16,6 +16,7 @@ cleanup rules, and QC criteria.
 
 ## Try it
 
+- [Food-dye serial dilution](bench/README.md#food-dye-serial-dilution) runs the same Flex protocol in simulation and on deck. The paired QC benchmark gives Opus 5.5 and Astra 6.2 identical blinded plate observations.
 - On a Flex: import [bench/hello_water_flex.py](bench/hello_water_flex.py) into the Opentrons App (water only, the 8-channel 1000 uL pipette on the left mount; deck map in [bench/README.md](bench/README.md)).
 - Without a robot, from the repo root: `python3 -m orchestration.run_qc_loop --dry-run` prints the QC decision for each well of a bundled plate-reader CSV. The bundled read holds the run and asks for extra PCR cycles in 2 low wells; a passing read would print the resume call instead.
 
