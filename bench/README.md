@@ -20,13 +20,13 @@ All 96 wells finish at 80 µL. Each row has ten 80 µL transfers between dye lev
 
 ### Simulate and prepare the comparison
 
-Run this from the repository root with [uv](https://docs.astral.sh/uv/) installed. Use a new output directory for each run.
+For the physical comparison, follow the [Studio 45 operator guide](studio45.md) and the [Claude pre-studio handoff](claude_handoff.md). With [uv](https://docs.astral.sh/uv/) installed, prepare the common simulation and public forecast materials from the repository root:
 
 ```sh
-sh bench/run_food_dye.sh generated/dye-run-01
+sh bench/prepare_plate_race.sh generated/studio45
 ```
 
-The command runs the Opentrons engine on the importable file, audits volumes and dye fractions, and creates a blinded packet of synthetic plate readings with a separate grading key. It also scores a deterministic reference method. Physical dispensing accuracy requires a bench measurement.
+Both arms receive the same audited protocol and simulated plate, public evidence, and accuracy policy. Each arm starts its first physical attempt on the unchanged protocol.
 
 ### Studio 45 setup
 
@@ -34,17 +34,17 @@ The command runs the Opentrons engine on the importable file, audits volumes and
 | --- | --- | --- |
 | Left mount | Flex 8-channel 1000 µL pipette | Installed and calibrated |
 | A2 and B3 | Opentrons Flex 200 µL **filter** tips | Two full 96-tip racks, 184 tips used |
-| B2 | NEST 96-well 200 µL flat plate, 701011 | Empty and unlidded |
-| D2 | NEST 12-well 15 mL reservoir, 360102 | 12 mL water in A1, 5 mL mixed working dye stock in A2, A12 empty for liquid waste |
+| B2 | Standard 96-well plate | Empty, flat-bottom, unlidded. Simulated with the NEST 200 µL flat definition |
+| D2 | 12-well reservoir | Simulated with the NEST 12 × 15 mL definition. Load 12 mL water in A1, 5 mL mixed working dye stock in A2, A12 empty for liquid waste |
 | A3 | Flex trash bin | Installed |
 
 Use one food color. Record how you made the working stock. Choose a shade that keeps the stock within the camera or reader's measurable range. The plate fractions above are relative to that working stock. Check the physical plate and reservoir against the listed definitions before importing the file and completing Labware Position Check. This protocol uses the pipette only.
 
 Film the plate with A1 visible and lock the viewpoint, lighting and exposure. Capture an empty-plate image and a final image under the same settings. Record the run ID, protocol hash, dye preparation and the filenames together. To quantify the curve, measure independently prepared reference dilutions at the same volume with the same optics. Use the separate water blank to estimate background. Report low-end readings that overlap the blank as below the measurement limit, even when the simulated concentrations are distinct.
 
-### Opus 5.5 versus Astra 6.2
+### Optional synthetic fault-localization exercise
 
-The first head-to-head tests whether a model can detect a partial transfer and locate the affected row and column step. Each packet mixes clean plates with simulated faults. A fault changes one transfer on one row and propagates through its downstream wells. Hardware always runs the intended dilution.
+`sh bench/run_food_dye.sh generated/dye-run-01` creates a separate synthetic interpretation task. Each packet mixes clean plates with simulated faults. A fault changes one transfer on one row and propagates through its downstream wells.
 
 Give only `challenge/packet.json` to each model in a fresh session with the same instructions, tools, token limit and attempt count. Keep the grading key, generator and reference score outside those sessions. Save the original JSON replies as separate files and record the exact model identifiers, settings and elapsed times. From the repository root, score the pair with:
 
