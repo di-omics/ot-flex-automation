@@ -17,22 +17,22 @@ def run(protocol: protocol_api.ProtocolContext):
     tips = protocol.load_labware('opentrons_flex_96_tiprack_1000ul', 'A2')
     trash = protocol.load_trash_bin('A3')
     sample_plate = protocol.load_labware('nest_96_wellplate_100ul_pcr_full_skirt', 'B2', label='Sample Plate (empty)')
-    reservoir = protocol.load_labware('nest_12_reservoir_15ml', 'D2', label='A1=lysis A2=amplification (water)')
+    reservoir = protocol.load_labware('nest_12_reservoir_15ml', 'D2', label='A1=stage 1 A2=stage 2 (water)')
 
     # 8-channel 1000 uL on the left mount, running 200 uL filter tips
     pipette = protocol.load_instrument("flex_8channel_1000", mount="left", tip_racks=[tips])
 
-    # Distribute Lysis Mix (water)
+    # Distribute synthetic stage 1 (water)
     for _col in [sample_plate.columns()[i] for i in range(NUM_COLUMNS)]:
         pipette.pick_up_tip()
-        pipette.aspirate(5.0, reservoir["A1"].bottom(z=5.0))
-        pipette.dispense(5.0, _col[0].bottom(z=5.0))
+        pipette.aspirate(10.0, reservoir["A1"].bottom(z=5.0))
+        pipette.dispense(10.0, _col[0].bottom(z=5.0))
         pipette.drop_tip()
 
-    # Distribute Amplification Mix (water)
+    # Distribute synthetic stage 2 (water)
     for _col in [sample_plate.columns()[i] for i in range(NUM_COLUMNS)]:
         pipette.pick_up_tip()
-        pipette.aspirate(6.0, reservoir["A2"].bottom(z=5.0))
-        pipette.dispense(6.0, _col[0].bottom(z=5.0))
+        pipette.aspirate(10.0, reservoir["A2"].bottom(z=5.0))
+        pipette.dispense(10.0, _col[0].bottom(z=5.0))
         pipette.drop_tip()
 

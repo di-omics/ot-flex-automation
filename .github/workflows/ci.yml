@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    name: simulate every Flex protocol
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install "opentrons==9.0.0"
+      - name: The generated bench files match their source
+        run: |
+          check() { python -m orchestration.portable.render --target opentrons --mount left --example "$1" | diff "bench/$2_flex.py" -; }
+          check hello            hello_water
+          check wgs_test         wgs_preparation_water_test
+          check wgs_move         wgs_preparation_move_to_reader
+          check whole_genome_seq whole_genome_seq_full
+      - name: Run each protocol through Opentrons' own simulator
+        run: |
+          for f in protocols/*.py bench/*_flex.py; do
+            echo "::group::$f"
+            opentrons_simulate "$f"
+            echo "::endgroup::"
+          done
+      - name: The QC decision loop runs without a robot
+        run: python -m orchestration.run_qc_loop --dry-run

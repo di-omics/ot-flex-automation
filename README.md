@@ -1,8 +1,11 @@
 # ot-flex-automation
 
+[![ci](https://github.com/di-omics/ot-flex-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/di-omics/ot-flex-automation/actions/workflows/ci.yml)
+
 Opentrons Flex automation for genomics library preparation. The repository
 contains whole-genome sequencing, methylation sequencing, and TIP-seq workflows
-plus a small orchestration layer for closed-loop quality control.
+plus a small orchestration layer for closed-loop quality control. Every push
+runs all 9 Flex protocols through Opentrons' own simulator.
 
 Each protocol keeps liquid-handling actions on the robot and presents thermal
 cycling, fragmentation, magnet moves, and instrument-based QC as explicit
